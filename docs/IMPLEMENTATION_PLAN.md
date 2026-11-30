@@ -28,7 +28,7 @@ freeze and do not block the authorized initial deployment.
 
 ## ElectRA branch — review the integrated branding
 
-Status: `branding/electra` includes updated `main` through `9256273`, including
+Status: `branding/electra` includes updated `main` through `159a924`, including
 the published BWM restoration and the region-pair crossplot from PR #22.
 D101 remains the BWM restoration, D102 remains crossplot normalization, and
 ElectRA branding uses D103. Production defaults, catalog snapshots and
