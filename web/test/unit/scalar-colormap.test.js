@@ -12,6 +12,7 @@ import {
   scalarPaletteGradient,
 } from '../../.test-dist/application/scalar-colormap.js';
 import { resolveColoringState } from '../../.test-dist/domain/color-scale.js';
+import { rgbaForSlice } from '../../.test-dist/rendering/volume-slice-colors.js';
 import {
   COLORMAPS,
   paletteCssColor,
@@ -72,8 +73,8 @@ test('regional colors are keyed by numeric atlas ids', () => {
 });
 
 test('shared colormap registry exposes the classified official lookup tables', () => {
-  assert.deepEqual(COLORMAPS.map(({ id }) => id), ['berlin', 'viridis', 'cividis', 'magma', 'plasma', 'inferno', 'Blues', 'YlOrRd', 'coolwarm']);
-  assert.deepEqual(COLORMAPS.map(({ kind }) => kind), ['diverging', 'sequential', 'sequential', 'sequential', 'sequential', 'sequential', 'sequential', 'sequential', 'diverging']);
+  assert.deepEqual(COLORMAPS.map(({ id }) => id), ['berlin', 'viridis', 'cividis', 'magma', 'plasma', 'inferno', 'Blues', 'YlGn', 'Purples', 'Reds', 'YlOrRd', 'coolwarm']);
+  assert.deepEqual(COLORMAPS.map(({ kind }) => kind), ['diverging', 'sequential', 'sequential', 'sequential', 'sequential', 'sequential', 'sequential', 'sequential', 'sequential', 'sequential', 'sequential', 'diverging']);
   assert.deepEqual(paletteRgb('cividis', 0), [0, 34, 78]);
   assert.deepEqual(paletteRgb('cividis', 1), [254, 232, 56]);
   assert.equal(paletteCssColor('unknown', 0), 'rgb(68 1 84)');
@@ -86,6 +87,9 @@ test('expanded palettes retain deterministic Matplotlib endpoints and midpoints'
     plasma: [[13, 8, 135], [204, 71, 121], [240, 249, 33]],
     inferno: [[0, 0, 4], [187, 55, 85], [252, 255, 164]],
     Blues: [[247, 251, 255], [107, 174, 214], [8, 48, 107]],
+    YlGn: [[255, 255, 229], [120, 198, 121], [0, 69, 41]],
+    Purples: [[252, 251, 253], [158, 155, 200], [63, 0, 125]],
+    Reds: [[255, 245, 240], [251, 106, 75], [103, 0, 13]],
     YlOrRd: [[255, 255, 204], [253, 141, 60], [128, 0, 38]],
     coolwarm: [[59, 76, 192], [221, 221, 221], [180, 4, 38]],
   };
@@ -104,6 +108,25 @@ test('Cividis colors regional values through the shared lookup table', () => {
   });
   assert.equal(colors.get(10), 'rgb(0 34 78)');
   assert.equal(colors.get(30), 'rgb(254 232 56)');
+});
+
+test('new sequential palettes share reference endpoint colors across regional and volume rendering', () => {
+  const volume = {
+    representation: 'volume',
+    descriptor: { validity: { kind: 'sentinel', outsideValue: -999 } },
+  };
+  const slice = { data: new Float32Array([0, 2, NaN]) };
+  for (const [colormap, start, end] of [
+    ['YlGn', [255, 255, 229], [0, 69, 41]],
+    ['Purples', [252, 251, 253], [63, 0, 125]],
+    ['Reds', [255, 245, 240], [103, 0, 13]],
+  ]) {
+    const selected = { ...coloring, colormap, range: { mode: 'fixed', min: 0, max: 2 } };
+    const regional = regionalColorMap(feature, selected);
+    assert.equal(regional.get(10), `rgb(${start.join(' ')})`);
+    assert.equal(regional.get(30), `rgb(${end.join(' ')})`);
+    assert.deepEqual([...rgbaForSlice(volume, slice, selected)], [...start, 255, ...end, 255, 0, 0, 0, 0]);
+  }
 });
 
 test('diverging normalization maps both sides around the release-owned center', () => {

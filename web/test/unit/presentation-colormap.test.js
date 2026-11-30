@@ -14,7 +14,7 @@ const expected = (selection, automaticColormap, effectiveColormap, divergingCent
   selection,
   automaticColormap,
   effectiveColormap,
-  availableColormaps: ['berlin', 'viridis', 'cividis', 'magma', 'plasma', 'inferno', 'Blues', 'YlOrRd', 'coolwarm'],
+  availableColormaps: ['berlin', 'viridis', 'cividis', 'magma', 'plasma', 'inferno', 'Blues', 'YlGn', 'Purples', 'Reds', 'YlOrRd', 'coolwarm'],
   uncenteredManualDiverging: selection !== 'auto'
     && ['berlin', 'coolwarm'].includes(effectiveColormap)
     && divergingCenter === undefined,
