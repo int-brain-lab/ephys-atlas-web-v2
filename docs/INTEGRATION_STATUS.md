@@ -2,7 +2,14 @@
 
 Status: active initial-deployment capability matrix.
 
-Last updated: 2026-10-14 on `main` for the renderer-neutral region selector and pinned anatomy conformance.
+Last updated: 2026-11-30 on `branding/electra` for integration with the BWM restoration and region-pair crossplot.
+
+D103 implements ElectRA (Electrophysiology Reference Atlas) branding in the
+landing page, viewer and help, with descriptive dataset labels over unchanged
+catalog identities. The branch integrates `main` through `159a924`, preserving
+the live BWM catalog/defaults and D102 crossplot behavior. It remains separate
+from production publication and awaits branding review. The existing abstract
+favicon and historical real-data landing capture evidence are retained.
 
 Code and tests are the implementation authority. This file summarizes current
 capability and artifact maturity; it links to evidence instead of repeating
