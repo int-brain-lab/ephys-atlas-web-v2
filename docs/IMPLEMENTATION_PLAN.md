@@ -26,18 +26,12 @@ volume measurements, the fresh production build and catalog promotion passed.
 Chromium and Firefox final volume checks pass. Keep broad-promotion QA explicit. Q2/Q9 concern a later paper
 freeze and do not block the authorized initial deployment.
 
-## ElectRA branch — review the integrated branding
+## ElectRA branding — merged on main
 
-Status: `branding/electra` includes updated `main` through `159a924`, including
-the published BWM restoration and the region-pair crossplot from PR #22.
-D101 remains the BWM restoration, D102 remains crossplot normalization, and
-ElectRA branding uses D103. Production defaults, catalog snapshots and
-deployment descriptors follow `main`.
-
-Review the integrated landing page, viewer branding and descriptive dataset
-labels before merging this branch. The paper videos remain on
-`paper-ephys-atlas` branch `feature/datoviz-media` for separate review.
-Branch synchronization and validation do not publish ElectRA or the videos.
+Status: D103 ElectRA branding was reviewed in PR #24 and merged into `main`,
+which deploys it with the browser code. Catalog identities, URLs, immutable
+releases and production deployment descriptors are unchanged. The paper videos
+remain on `paper-ephys-atlas` branch `feature/datoviz-media` for separate review.
 
 ## M1/M3/M4 — Freeze the paper dataset set
 

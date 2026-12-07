@@ -363,6 +363,11 @@
   text-transform: uppercase;
 }
 
+/* Product names keep their own capitalization (ElectRA, not ELECTRA). */
+.context-menu__option-group[data-context-group='ElectRA'] > .context-menu__group {
+  text-transform: none;
+}
+
 .context-menu__option-group {
   display: grid;
   grid-auto-rows: max-content;
