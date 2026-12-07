@@ -1,5 +1,31 @@
 import { expect, test } from '@playwright/test';
 
+for (const [palette, firstColor] of [
+  ['YlGn', 'rgb(255, 255, 229)'],
+  ['Purples', 'rgb(252, 251, 253)'],
+  ['Reds', 'rgb(255, 245, 240)'],
+] as const) {
+  test(`${palette} colors regions and legends and survives reload`, async ({ page }) => {
+    await page.goto('/app/');
+    const region = page.locator('[data-view="coronal"] path[data-allen-id="-362"]').first();
+    await expect(region).toBeVisible();
+    const originalFill = await region.evaluate((element) => getComputedStyle(element).fill);
+    await page.getByRole('button', { name: 'Settings' }).click();
+    await page.getByLabel('Feature colormap').selectOption(palette);
+    await expect.poll(() => new URL(page.url()).searchParams.get('cmap')).toBe(palette);
+    await expect(page.locator('.color-legend__bar')).toHaveAttribute('data-colormap', palette);
+    await expect.poll(() => page.locator('.color-range__selection').evaluate(
+      (element) => getComputedStyle(element).backgroundImage,
+    )).toContain(firstColor);
+    await expect.poll(() => region.evaluate((element) => getComputedStyle(element).fill)).not.toBe(originalFill);
+    const selectedFill = await region.evaluate((element) => getComputedStyle(element).fill);
+    await page.reload();
+    await expect(page.locator('.color-legend__bar')).toHaveAttribute('data-colormap', palette);
+    await expect(page.getByLabel('Feature colormap')).toHaveValue(palette);
+    await expect.poll(() => region.evaluate((element) => getComputedStyle(element).fill)).toBe(selectedFill);
+  });
+}
+
 test('long feature menus scroll without option descriptions overlapping', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/app/');
@@ -208,7 +234,7 @@ test('scientific context menus and color controls are driven by the loaded relea
   await expect.poll(() => new URL(page.url()).searchParams.get('stat')).toBe('std');
   await expect(page.locator('.region-row[data-region-id="-362"] .region-row__value')).toHaveAttribute('aria-label', /^std /);
   await expect.poll(() => coloredRegion.evaluate((element) => getComputedStyle(element).fill)).not.toBe(meanFill);
-  await expect(page.getByLabel('Feature colormap').locator('option')).toHaveText(['Auto (Viridis)', 'Berlin', 'Viridis', 'Cividis', 'Magma', 'Plasma', 'Inferno', 'Blues', 'YlOrRd', 'Coolwarm']);
+  await expect(page.getByLabel('Feature colormap').locator('option')).toHaveText(['Auto (Viridis)', 'Berlin', 'Viridis', 'Cividis', 'Magma', 'Plasma', 'Inferno', 'Blues', 'YlGn', 'Purples', 'Reds', 'YlOrRd', 'Coolwarm']);
   await expect(page.getByLabel('Feature color legend')).toBeVisible();
   await expect(page.locator('.color-legend__unit')).toHaveText('dB rel. V');
   await expect(page.locator('.color-range__histogram-bin')).toHaveCount(8);

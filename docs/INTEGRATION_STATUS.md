@@ -213,6 +213,10 @@ a midpoint. Region rows use shared-domain dot tracks rather than unlabelled
 fill proportions. Q16 continues to retain every real-feature palette and
 center selection; the implementation changes only synthetic fixtures.
 
+The shared sequential palette registry also offers YlGn, Purples, and Reds,
+using pinned Matplotlib 3.11.1 lookup tables across views and legends. Manual
+selections persist in URL state; existing Auto defaults are unchanged.
+
 D081 implements scalar-presentation behavior: Berlin is the Auto
 fallback only when a finite release-owned diverging center exists, otherwise
 Viridis; explicit palettes persist across features, and range Reset clears only
