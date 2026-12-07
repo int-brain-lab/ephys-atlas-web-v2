@@ -26,7 +26,7 @@
     "test": "npm run typecheck && npm run test:unit && npm run test:rendering"
   },
   "devDependencies": {
-    "@playwright/test": "^1.62.1",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^24.3.0",
     "@types/three": "0.185.0",
     "marked": "18.0.11",
