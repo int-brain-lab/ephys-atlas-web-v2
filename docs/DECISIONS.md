@@ -110,6 +110,7 @@ only part of the body; the index states what remains effective.
 | D100 | W42 channel and W46 volume and edges release selections | partially superseded | 2026-11-13 | W42 channels denoised-only with the D089 display; W46 volume from `ea-encoder-channel` 0.0.1 and its edges with unchanged display and geometry; unpromoted 2026-11-04 releases deleted; D101 reverses its Brain-Wide Map exclusion |
 | D101 | Restore Brain-Wide Map after D100 | accepted | 2026-11-26 | restore the D094 BWM project, edition and immutable release on top of the live W42/W46 catalog; all other projects, releases and defaults unchanged; production promotion remains separate |
 | D102 | Region-pair crossplot z-scores against the full observation population | accepted | 2026-11-26 | crossplot axes z-scored by the release `global` mean and population SD (pooled from regional rows if absent); SEM from sample SD; undefined d ranked last; Q17 stays open for the comparison workspace |
+| D103 | ElectRA product branding | accepted | 2026-11-25 | ElectRA means Electrophysiology Reference Atlas; rename website presentation and paper videos, keep descriptive dataset names and stable scientific identities |
 
 ## D001 — Separate v2
 
@@ -2501,3 +2502,26 @@ This answers Q17's "source observations versus regional summary population"
 for this crossplot only. It does not resolve Q17 for the multi-feature
 comparison workspace (QC inclusion, transforms, weighting and immutable
 normalization parameters remain open there).
+
+## D103 — ElectRA product branding
+
+Date: 2026-11-25. Status: accepted by the repository owner.
+
+The product and scientific project are named **ElectRA**, expanded as
+**Electrophysiology Reference Atlas** on first mention. Preserve this exact
+capitalization in the landing page, viewer, help, and video presentation.
+The existing Ephys Atlas project is presented as ElectRA, with descriptive
+dataset names such as Channels, Clusters and Encoding volumes. Brain-Wide Map,
+Genomics and Lipidome keep their separate source identities.
+
+This is a presentation change: existing URLs, catalog IDs, immutable releases,
+scientific provenance, source attribution and licenses remain unchanged.
+Historical titles are mapped in the browser rather than editing published
+scientific artifacts. The existing abstract product favicon is retained.
+
+Authorized implementation is limited to the website and the two paper videos,
+including their tests, screenshots and supporting media documentation. The
+manuscript and paper figures are outside scope. Website work uses the dedicated
+`branding/electra` branch; video work uses the existing
+`paper-ephys-atlas` `feature/datoviz-media` branch. Push, merge and production
+publication are separate from this local implementation.

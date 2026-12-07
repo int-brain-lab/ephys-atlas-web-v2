@@ -26,6 +26,13 @@ volume measurements, the fresh production build and catalog promotion passed.
 Chromium and Firefox final volume checks pass. Keep broad-promotion QA explicit. Q2/Q9 concern a later paper
 freeze and do not block the authorized initial deployment.
 
+## ElectRA branding — merged on main
+
+Status: D103 ElectRA branding was reviewed in PR #24 and merged into `main`,
+which deploys it with the browser code. Catalog identities, URLs, immutable
+releases and production deployment descriptors are unchanged. The paper videos
+remain on `paper-ephys-atlas` branch `feature/datoviz-media` for separate review.
+
 ## M1/M3/M4 — Freeze the paper dataset set
 
 The D094/D101 BWM restoration was promoted on 2026-11-26 and all eight
