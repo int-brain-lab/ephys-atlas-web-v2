@@ -65,6 +65,27 @@ test('one color-range resolver shares manual, release, and robust precedence acr
   assert.deepEqual(effectiveScalarColorRange(volume, coloring), [10, 20]);
 });
 
+test('a declared diverging center makes only data-derived Auto ranges symmetric', () => {
+  const centered = {
+    divergingCenter: 0, scales: [{ kind: 'linear' }], preferredScale: 'linear',
+    distributionDomains: [{ kind: 'full' }], preferredDistributionDomain: 'full',
+  };
+  const signed = { ...feature, global: { q05: -0.5, q95: 2 } };
+  assert.deepEqual(effectiveScalarColorRange(signed, coloring, centered), [-2, 2]);
+  // One-sided data still includes the center, so it keeps the palette midpoint.
+  assert.deepEqual(effectiveScalarColorRange(feature, coloring, centered), [-1.75, 1.75]);
+  const volume = {
+    schemaVersion: '1.0', featureId: 'volume', representation: 'volume', descriptor: {},
+    summary: { valueRange: [-3, 1], validVoxelCount: 2 },
+  };
+  assert.deepEqual(effectiveScalarColorRange(volume, coloring, centered), [-3, 3]);
+  assert.deepEqual(effectiveScalarColorRange(volume, coloring, { ...centered, divergingCenter: 1 }), [-3, 5]);
+  // Manual and release-declared ranges are explicit choices and stay verbatim.
+  const manual = { ...coloring, range: { mode: 'fixed', min: -1, max: 4 } };
+  assert.deepEqual(effectiveScalarColorRange(signed, manual, centered), [-1, 4]);
+  assert.deepEqual(effectiveScalarColorRange(signed, coloring, { ...centered, range: [-1, 4] }), [-1, 4]);
+});
+
 test('regional colors are keyed by numeric atlas ids', () => {
   const colors = regionalColorMap(feature, coloring);
   assert.equal(colors.size, 3);

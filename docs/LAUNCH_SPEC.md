@@ -130,7 +130,9 @@ Auto palette resolution uses the representation's release preference, then
 Berlin when a finite release-owned diverging center exists, otherwise Viridis.
 Manual palette choices persist across feature changes. A manually selected
 diverging palette without a release-owned center is shown as an ordinary range
-ramp with a visible note that its midpoint is not a scientific center. The
+ramp with a visible note that its midpoint is not a scientific center.
+When a center is declared, the data-derived Auto range is symmetric about it
+(D106); manual and release-declared ranges are used verbatim. The
 standalone colorbar labels raw feature units using inverse color mapping.
 
 Launch statistics are descriptive only: mean, median, min, max, count, standard deviation/quantiles where present, histograms, and visual comparisons. Inferential tests are out of scope.

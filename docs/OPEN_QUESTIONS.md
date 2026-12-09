@@ -98,6 +98,11 @@ artifacts and build new immutable releases. Do not infer choices from feature
 names, sign distributions, v1 defaults, or an arithmetic range midpoint, and
 do not edit the D054 selection artifacts in place.
 
+Owner selection (D106, 2026-12-09): Berlin with `diverging_center: 0` for
+`polarity` and `slowness_s_per_m` in the channel and volume datasets; no other
+feature is centered. Remaining work: record it in new versioned selection
+artifacts and build the next immutable channel and volume releases.
+
 Blocks: real release-owned palette defaults and diverging-center metadata only.
 It does not block the D081 Auto/fallback machinery or launch. Palette and
 color-mapping URL state, pseudo-log strength, and range-only Reset are
