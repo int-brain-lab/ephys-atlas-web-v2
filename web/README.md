@@ -54,7 +54,7 @@ To inspect the currently deployed catalog through the local application without
 cross-origin requests, point the development proxy at its public data origin:
 
 ```bash
-EPHYS_ATLAS_REMOTE_DATA_ORIGIN=https://ephys-atlas.iblcore.org just dev
+EPHYS_ATLAS_REMOTE_DATA_ORIGIN=https://electra.iblcore.org just dev
 ```
 
 This selects `/__remote-data/catalog.json` automatically. Catalog-relative

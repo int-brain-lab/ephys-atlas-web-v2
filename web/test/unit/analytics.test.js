@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { initializeAnalytics, trackOnce } from '../../.test-dist/analytics.js';
 
-function browser({ protocol = 'https:', hostname = 'ephys-atlas.iblcore.org', port = '', pathname = '/app', referrer = 'https://outside.example/path?private=1#secret', doNotTrack, umamiDisabled = false } = {}) {
+function browser({ protocol = 'https:', hostname = 'electra.iblcore.org', port = '', pathname = '/app', referrer = 'https://outside.example/path?private=1#secret', doNotTrack, umamiDisabled = false } = {}) {
   const listeners = new Map();
   let script;
   const calls = [];
@@ -48,7 +48,8 @@ function browser({ protocol = 'https:', hostname = 'ephys-atlas.iblcore.org', po
 test('analytics requires the production origin and respects opt-out settings', () => {
   for (const env of [
     browser({ protocol: 'http:' }),
-    browser({ hostname: 'www.ephys-atlas.iblcore.org' }),
+    browser({ hostname: 'www.electra.iblcore.org' }),
+    browser({ hostname: 'ephys-atlas.iblcore.org' }),
     browser({ port: '8443' }),
     browser({ pathname: '/app/private' }),
     browser({ doNotTrack: '1' }),
@@ -68,7 +69,7 @@ test('manual pageview and deduplicated event use only sanitized fixed properties
   assert.equal(env.script.src, 'https://cloud.umami.is/script.js');
   assert.deepEqual(env.script.dataset, {
     websiteId: 'e0c4d44e-c85c-4f15-abbb-32091b6b8a7c',
-    autoTrack: 'false', domains: 'ephys-atlas.iblcore.org', excludeSearch: 'true', excludeHash: 'true', doNotTrack: 'true',
+    autoTrack: 'false', domains: 'electra.iblcore.org', excludeSearch: 'true', excludeHash: 'true', doNotTrack: 'true',
   });
   trackOnce('data_loaded');
   trackOnce('data_loaded');
@@ -76,11 +77,11 @@ test('manual pageview and deduplicated event use only sanitized fixed properties
   await new Promise((resolve) => setImmediate(resolve));
   assert.deepEqual(env.calls, [
     {
-      website: 'e0c4d44e-c85c-4f15-abbb-32091b6b8a7c', hostname: 'ephys-atlas.iblcore.org', screen: '1440x900',
+      website: 'e0c4d44e-c85c-4f15-abbb-32091b6b8a7c', hostname: 'electra.iblcore.org', screen: '1440x900',
       language: 'en-GB', title: 'ElectRA', url: '/app/', referrer: 'https://outside.example',
     },
     {
-      website: 'e0c4d44e-c85c-4f15-abbb-32091b6b8a7c', hostname: 'ephys-atlas.iblcore.org', screen: '1440x900',
+      website: 'e0c4d44e-c85c-4f15-abbb-32091b6b8a7c', hostname: 'electra.iblcore.org', screen: '1440x900',
       language: 'en-GB', title: 'ElectRA', url: '/app/', referrer: 'https://outside.example', name: 'data_loaded',
     },
   ]);
@@ -122,7 +123,7 @@ test('queue is bounded and rejected sends do not stop later events', async () =>
 });
 
 test('referrer rules and initialization snapshot keep routes and private URL parts out', async () => {
-  const env = browser({ referrer: 'https://ephys-atlas.iblcore.org/app?private=1#secret' });
+  const env = browser({ referrer: 'https://electra.iblcore.org/app?private=1#secret' });
   initializeAnalytics(true, env.environment);
   env.environment.location.pathname = '/';
   env.environment.document.referrer = 'https://changed.example/path?secret=yes';
@@ -134,12 +135,12 @@ test('referrer rules and initialization snapshot keep routes and private URL par
     { url: '/app/', referrer: '/app/' },
   ]);
 
-  for (const referrer of ['https://ephys-atlas.iblcore.org/private/path?secret=1', 'not a URL', 'javascript:alert(1)']) {
+  for (const referrer of ['https://electra.iblcore.org/private/path?secret=1', 'not a URL', 'javascript:alert(1)']) {
     const separate = browser({ referrer });
     initializeAnalytics(true, separate.environment);
     separate.fire('load');
     await new Promise((resolve) => setImmediate(resolve));
-    assert.equal(separate.calls[0].referrer, referrer.startsWith('https://') ? 'https://ephys-atlas.iblcore.org' : '');
+    assert.equal(separate.calls[0].referrer, referrer.startsWith('https://') ? 'https://electra.iblcore.org' : '');
   }
 });
 

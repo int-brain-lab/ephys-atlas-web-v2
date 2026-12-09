@@ -47,7 +47,7 @@ Run from the repository root:
 ```bash
 just site-compatibility
 uv run --project builder --extra test --locked python -m tools.site_compatibility \
-  data/deployment/initial-site.json --origin https://ephys-atlas.iblcore.org
+  data/deployment/initial-site.json --origin https://electra.iblcore.org
 ```
 
 The first command is offline and part of the full local/PR gate. The second
@@ -58,7 +58,7 @@ exact candidate on clean Linux `main`, build a new output directory and run:
 uv run --project builder --extra test --locked python -m tools.site_build \
   data/deployment/initial-site.json artifacts/site-candidate
 node web/scripts/verify-production-site.mjs \
-  https://ephys-atlas.iblcore.org artifacts/site-candidate
+  https://electra.iblcore.org artifacts/site-candidate
 ```
 
 The browser intercepts only that build's entry/assets, using the unmodified

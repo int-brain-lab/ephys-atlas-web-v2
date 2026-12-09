@@ -124,7 +124,7 @@ and the 2026-10-07 W39 deployment ([record](publishing/W39_DEPLOYMENT_20261007.m
 is the latest production state: the Ephys Atlas, Brain-Wide Map, Genomics and
 Lipidome projects are live. D101 reversed D100's exclusion of the D094 BWM
 restoration. D096 adds
-catalog removal guards and independent inventory QA. The initial IBL review website is live at `ephys-atlas.iblcore.org`, with the
+catalog removal guards and independent inventory QA. The initial IBL review website is live at `electra.iblcore.org` (D104; the former `ephys-atlas.iblcore.org` redirects), with the
 approved regional datasets, ephys volumes, AGEA and native 3-D anatomy. D074 keeps this
 deployment separate from Q2 (paper channel vintage), Q9 (paper aliases/defaults)
 and Q19 (processed AGEA publication promotion). D075 resolves Q5 with the real-origin depth-four volume benchmark, and the

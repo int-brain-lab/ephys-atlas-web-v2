@@ -1,6 +1,6 @@
 # ElectRA — Electrophysiology Reference Atlas
 
-Explore mouse-brain electrophysiology in the [live viewer](https://ephys-atlas.iblcore.org/app/).
+Explore mouse-brain electrophysiology in the [live viewer](https://electra.iblcore.org/app/).
 The application provides linked coronal, sagittal, and horizontal slices,
 Top and Swanson regional maps, an optional 3-D anatomy view, searchable
 features and regions, descriptive statistics and distributions, downloads,

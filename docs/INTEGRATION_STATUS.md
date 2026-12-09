@@ -2,7 +2,12 @@
 
 Status: active initial-deployment capability matrix.
 
-Last updated: 2026-12-07 on `main` after merging ElectRA branding (PR #24).
+Last updated: 2026-12-09 on `main` for the D104 `electra.iblcore.org` hostname.
+
+D104 makes `electra.iblcore.org` the primary hostname on distribution
+`ET6VJW8JWAGVR`; former-host pages redirect permanently and data URLs stay valid
+on both hosts. Analytics, CI deployment checks and production verification
+target the primary host.
 
 D103 implements ElectRA (Electrophysiology Reference Atlas) branding in the
 landing page, viewer and help, with descriptive dataset labels over unchanged

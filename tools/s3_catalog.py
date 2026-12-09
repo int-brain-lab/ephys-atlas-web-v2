@@ -71,7 +71,7 @@ def main(argv=None):
     parser.add_argument("--confirm-root")
     parser.add_argument("--retirement", type=Path, help="Tracked, reviewed record authorizing exact removals from a specific catalog hash")
     parser.add_argument("--site-config", type=Path, default=REPOSITORY / "data/deployment/initial-site.json")
-    parser.add_argument("--site-origin", default="https://ephys-atlas.iblcore.org")
+    parser.add_argument("--site-origin", default="https://electra.iblcore.org")
     args = parser.parse_args(argv)
     destination = Destination(args.environment)
     if args.apply and (not args.profile or args.confirm_root != destination.root):
