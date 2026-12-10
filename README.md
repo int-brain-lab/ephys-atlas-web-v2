@@ -136,3 +136,8 @@ tests followed by `just check`, and update durable documentation before committi
 - [Decisions](docs/DECISIONS.md) — accepted product and architecture choices.
 - [Scientific data index](docs/data/README.md) — sources, recipes, selections and evidence.
 - [Schema v1](schema/v1/README.md) — release format and invariants.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The v1 static atlas assets carry their own notice in
+[LICENSES/](LICENSES/).
