@@ -21,7 +21,8 @@ test('production packaging serves a static landing and lazy viewer with test-onl
         VITE_ATLAS_REGIONS_BYTES:'657555',
         VITE_ATLAS_REGIONS_SHA256:'0b4e18949950ddd99ed98ea06c80bc469c5e1c0fb2379dcf1afa02cc66ebd8a4',
         VITE_DEFAULT_DATASET_ID:'golden_fixture', VITE_DEFAULT_RELEASE_ID:'golden-v1',
-        VITE_DEFAULT_FEATURE_ID:'rms_ap', VITE_DEFAULT_PARCELLATION_ID:'allen'},
+        VITE_DEFAULT_FEATURE_ID:'rms_ap', VITE_DEFAULT_REPRESENTATION:'volume',
+        VITE_DEFAULT_PARCELLATION_ID:'allen'},
     });
     expect((await readdir(output)).sort()).toEqual(['assets', 'index.html']);
     const viewerScript = (await readdir(path.join(output, 'assets'))).find((file) => /^main-[A-Za-z0-9_-]+\.js$/.test(file));
@@ -59,6 +60,9 @@ test('production packaging serves a static landing and lazy viewer with test-onl
     await page.goto('/app/');
     await expect(page.locator('[data-context-field="feature"]')).toContainText('AP RMS');
     await expect(page.locator('[data-view="coronal"] .view-frame__brain-svg')).toBeVisible();
+    // The site-bound default representation lands on the volume without a URL override.
+    await expect(page.locator('.region-statistic-domain')).toContainText('Anatomy only');
+    expect(new URL(page.url()).searchParams.has('repr')).toBe(false);
     expect(assetRequests).toContain(`/site/builds/test-only/assets/${viewerScript}`);
     expect(assetRequests).toContain('/site/builds/test-only/atlas/allen-ccf-2017/regions.json');
     expect(assetRequests).not.toContain('/atlas/allen-ccf-2017/regions.json');

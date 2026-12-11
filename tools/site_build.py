@@ -78,9 +78,13 @@ def default_view(config: dict) -> dict[str, str] | None:
     if raw is None:
         return None
     if not isinstance(raw, dict) or set(raw) != {
-        "project_id", "dataset_id", "release_id", "feature_id", "parcellation_id", "curator_config",
+        "project_id", "dataset_id", "release_id", "feature_id", "representation", "parcellation_id", "curator_config",
     }:
-        raise ValueError("site default_view requires project/dataset/release/feature/parcellation and curator_config")
+        raise ValueError(
+            "site default_view requires project/dataset/release/feature/representation/parcellation and curator_config"
+        )
+    if raw["representation"] not in {"regional", "volume"}:
+        raise ValueError("site default_view representation is invalid")
     identifiers = {key: raw[key] for key in ("project_id", "dataset_id", "release_id", "feature_id", "parcellation_id")}
     if any(not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", value) for value in identifiers.values()):
         raise ValueError("site default_view identifiers are invalid")
@@ -110,7 +114,7 @@ def default_view(config: dict) -> dict[str, str] | None:
     edition = next((item for item in project.get("editions", []) if isinstance(item, dict) and item.get("edition_id") == edition_id), None)
     if edition is None or {"dataset_id": identifiers["dataset_id"], "release_id": identifiers["release_id"]} not in edition.get("dataset_releases", []):
         raise ValueError("site default_view release is absent from curator default edition")
-    return {key: str(value) for key, value in identifiers.items()}
+    return {**{key: str(value) for key, value in identifiers.items()}, "representation": raw["representation"]}
 
 
 def build_environment_for_site(config: dict, build_id: str) -> dict[str, str]:
@@ -139,6 +143,7 @@ def build_environment_for_site(config: dict, build_id: str) -> dict[str, str]:
             VITE_DEFAULT_DATASET_ID=view["dataset_id"],
             VITE_DEFAULT_RELEASE_ID=view["release_id"],
             VITE_DEFAULT_FEATURE_ID=view["feature_id"],
+            VITE_DEFAULT_REPRESENTATION=view["representation"],
             VITE_DEFAULT_PARCELLATION_ID=view["parcellation_id"],
         )
     return environment

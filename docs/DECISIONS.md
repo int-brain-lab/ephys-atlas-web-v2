@@ -112,6 +112,8 @@ only part of the body; the index states what remains effective.
 | D102 | Region-pair crossplot z-scores against the full observation population | accepted | 2026-11-26 | crossplot axes z-scored by the release `global` mean and population SD (pooled from regional rows if absent); SEM from sample SD; undefined d ranked last; Q17 stays open for the comparison workspace |
 | D103 | ElectRA product branding | accepted | 2026-11-25 | ElectRA means Electrophysiology Reference Atlas; rename website presentation and paper videos, keep descriptive dataset names and stable scientific identities |
 | D104 | electra.iblcore.org primary hostname | accepted | 2026-12-09 | electra.iblcore.org is the primary site; ephys-atlas.iblcore.org pages redirect permanently; data URLs remain valid on both hosts |
+| D105 | Land on the encoding volumes | accepted | 2026-12-09 | Ephys Atlas default dataset becomes `ephys_atlas_volumes` in the volume representation; site `default_view` names its representation explicitly; live catalog default changes at the next catalog promotion |
+| D106 | Symmetric Auto range about a declared diverging center | accepted | 2026-12-09 | data-derived Auto ranges widen to center ± max distance when a release declares `diverging_center`; manual and release-declared ranges stay verbatim; Q16 records `polarity` and `slowness_s_per_m` (Berlin, center 0) as the owner selection for the next channel and volume releases |
 
 ## D001 — Separate v2
 
@@ -2545,3 +2547,44 @@ continue to work. Data behaviors (`catalog.json`, `datasets/*`, `atlas/*`,
 provenance and development bundles remain valid on both hosts without
 rewriting published artifacts. Analytics counts only the primary host. CI
 deployment checks and production verification target the primary host.
+
+## D105 — Land on the encoding volumes
+
+Date: 2026-12-09. Status: accepted by the repository owner.
+
+The voxel-scale encoding volumes are the primary entry point, ahead of the
+regional channel summaries. The Ephys Atlas curator `default_dataset` becomes
+`ephys_atlas_volumes`, and the site `default_view` points at that dataset's
+default-edition release in the `volume` representation. `default_view` now
+requires an explicit `representation` (`regional` or `volume`) that the site
+build passes to the browser as `VITE_DEFAULT_REPRESENTATION`, so the landing
+URL carries no `repr` override. The starting feature stays `rms_ap`.
+
+The approved pre-launch reset applies: links without `repr` or `dataset`
+parameters now resolve against the volume default. The browser code default
+(`DEFAULT_VIEW_STATE`) is unchanged; production landing is site-bound.
+
+The live catalog snapshot still lists `ephys_atlas_channels` as the project
+default until the next catalog promotion compiles the updated curator input;
+the site-bound landing view takes effect with the next site deployment. The
+catalog promotion is packaged with the next channel and volume releases.
+
+## D106 — Symmetric Auto range about a declared diverging center
+
+Date: 2026-12-09. Status: accepted by the repository owner.
+
+When a representation declares a finite release-owned `diverging_center`, the
+data-derived Auto color range (volume value range, regional global q05/q95, or
+statistic extrema) is widened to `[center - h, center + h]`, where `h` is the
+larger distance from the center to either bound. Equal distances from the
+center then receive equal color contrast and the colorbar is symmetric. A
+manual range and a release-declared `range` are explicit choices and are used
+verbatim. The rule is keyed to the declared center, not the selected palette,
+and introduces no inferred center: D057 and D081 are otherwise unchanged.
+
+The owner selects Berlin with `diverging_center: 0` for `polarity` and
+`slowness_s_per_m` in both the channel and volume datasets. No other feature
+is centered. These choices take effect only through new versioned selection
+artifacts and new immutable releases, packaged with the next release; Q16
+remains open for that recording.
+

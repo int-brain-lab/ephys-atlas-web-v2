@@ -164,7 +164,26 @@ function validRange(range: readonly [number | null, number | null] | undefined):
     : null;
 }
 
-/** Resolve the one feature-global color range shared by every presentation surface. */
+/**
+ * Widen a data-derived range to be symmetric about a release-declared center.
+ *
+ * The half-width is the larger distance from the center to either bound, so
+ * equal distances from the center get equal color contrast on both palette
+ * halves and the colorbar reads symmetrically (D106).
+ */
+function centeredRange(range: readonly [number, number] | null, center: number | undefined): readonly [number, number] | null {
+  if (!range || center === undefined || !Number.isFinite(center)) return range;
+  const halfWidth = Math.max(center - range[0], range[1] - center);
+  return validRange([center - halfWidth, center + halfWidth]) ?? range;
+}
+
+/**
+ * Resolve the one feature-global color range shared by every presentation surface.
+ *
+ * A manual range and a release-declared range are used verbatim. Data-derived
+ * Auto ranges are centered on the representation's declared
+ * `divergingCenter`, when it has one.
+ */
 export function effectiveScalarColorRange(
   feature: FeaturePayload,
   coloring: Pick<ColoringState, 'range' | 'statistic'>,
@@ -175,6 +194,13 @@ export function effectiveScalarColorRange(
   }
   const releaseRange = validRange(display?.range);
   if (releaseRange) return releaseRange;
+  return centeredRange(dataDerivedRange(feature, coloring), display?.divergingCenter);
+}
+
+function dataDerivedRange(
+  feature: FeaturePayload,
+  coloring: Pick<ColoringState, 'statistic'>,
+): readonly [number, number] | null {
   if (feature.representation === 'volume') return validRange(feature.summary.valueRange);
   const robustRange = validRange([feature.global?.q05 ?? null, feature.global?.q95 ?? null]);
   if (robustRange) return robustRange;

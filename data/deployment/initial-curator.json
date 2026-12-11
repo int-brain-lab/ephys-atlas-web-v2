@@ -11,7 +11,7 @@
         "ephys_atlas_volumes",
         "ephys_atlas_edges"
       ],
-      "default_dataset": "ephys_atlas_channels",
+      "default_dataset": "ephys_atlas_volumes",
       "default_edition": "ibl-review-20261113-v5",
       "editions": [
         {

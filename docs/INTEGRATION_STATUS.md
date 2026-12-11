@@ -369,8 +369,9 @@ uses the shared compiler, immutable cumulative edition history, unique public
 catalog generations and a conditional catalog-last write. Pack/site transactions
 reuse immutable verified staging; the production Vite wrapper excludes inherited
 dev data/defaults and binds each build to explicit same-origin dependencies.
-Its tracked optional `default_view` config supplies the approved feature and
-2-D startup defaults after validation against the curator input. The
+Its tracked optional `default_view` config supplies the approved feature,
+representation and 2-D startup defaults after validation against the curator
+input; D105 lands on the W46 encoding volumes. The
 tested route function is deployed on the existing v2 distribution. D073's static landing at `/` and lazy
 viewer at `/app/` share one mutable `site/index.html` entry and one immutable
 build graph, preserving the existing conditional site-promotion transaction.

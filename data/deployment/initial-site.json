@@ -16,9 +16,10 @@
   },
   "default_view": {
     "project_id": "ephys-atlas",
-    "dataset_id": "ephys_atlas_channels",
-    "release_id": "2026_W42-ibl-review-20261113-v1",
+    "dataset_id": "ephys_atlas_volumes",
+    "release_id": "2026_W46-ibl-review-20261113-v1",
     "feature_id": "rms_ap",
+    "representation": "volume",
     "parcellation_id": "allen",
     "curator_config": "data/deployment/initial-curator.json"
   },
