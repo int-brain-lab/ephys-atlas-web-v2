@@ -8,7 +8,7 @@ import path from 'node:path';
 import { chromium, expect } from '@playwright/test';
 import { assertCatalogInventory } from './catalog-inventory.mjs';
 
-const origin = process.argv[2] ?? 'https://ephys-atlas.iblcore.org';
+const origin = process.argv[2] ?? 'https://electra.iblcore.org';
 const buildDirectory = process.argv[3];
 const catalogCandidate = process.argv[4];
 const receipt = buildDirectory ? JSON.parse(await readFile(path.join(buildDirectory, '_site.json'))) : null;

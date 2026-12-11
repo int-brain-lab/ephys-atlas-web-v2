@@ -41,7 +41,8 @@ before opening a remote transaction; see [commands and limits](../../publishing/
 - existing scientific prefix: `aggregates/atlas/`
 - staging root: `aggregates/atlas/ephys-atlas-web-v2/staging/`
 - production root: `aggregates/atlas/ephys-atlas-web-v2/production/`
-- production viewer domain (D072): `ephys-atlas.iblcore.org`
+- production viewer domain (D104): `electra.iblcore.org`; former D072 host
+  `ephys-atlas.iblcore.org` redirects pages and still serves data paths
 - production delivery: one CloudFront distribution serving the compiled Vite
   viewer and same-origin public data from the private production namespace
 - publication: operator-invoked local repository command; no always-on

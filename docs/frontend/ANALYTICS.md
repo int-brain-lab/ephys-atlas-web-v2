@@ -5,7 +5,7 @@ Authority: D083 in [Decisions](../DECISIONS.md#d083--conservative-umami-analytic
 
 The site uses Umami Cloud website `e0c4d44e-c85c-4f15-abbb-32091b6b8a7c`.
 The website ID is public configuration, not a credential. Tracking runs only
-in a production build on `https://ephys-atlas.iblcore.org`, at `/`, `/app`
+in a production build on `https://electra.iblcore.org`, at `/`, `/app`
 or `/app/`. Development, preview hosts and lab routes do not load the tracker.
 
 ## Counting contract

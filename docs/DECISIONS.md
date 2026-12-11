@@ -111,6 +111,7 @@ only part of the body; the index states what remains effective.
 | D101 | Restore Brain-Wide Map after D100 | accepted | 2026-11-26 | restore the D094 BWM project, edition and immutable release on top of the live W42/W46 catalog; all other projects, releases and defaults unchanged; production promotion remains separate |
 | D102 | Region-pair crossplot z-scores against the full observation population | accepted | 2026-11-26 | crossplot axes z-scored by the release `global` mean and population SD (pooled from regional rows if absent); SEM from sample SD; undefined d ranked last; Q17 stays open for the comparison workspace |
 | D103 | ElectRA product branding | accepted | 2026-11-25 | ElectRA means Electrophysiology Reference Atlas; rename website presentation and paper videos, keep descriptive dataset names and stable scientific identities |
+| D104 | electra.iblcore.org primary hostname | accepted | 2026-12-09 | electra.iblcore.org is the primary site; ephys-atlas.iblcore.org pages redirect permanently; data URLs remain valid on both hosts |
 
 ## D001 — Separate v2
 
@@ -2525,3 +2526,22 @@ manuscript and paper figures are outside scope. Website work uses the dedicated
 `branding/electra` branch; video work uses the existing
 `paper-ephys-atlas` `feature/datoviz-media` branch. Push, merge and production
 publication are separate from this local implementation.
+
+## D104 — electra.iblcore.org primary hostname
+
+Date: 2026-12-09. Status: accepted by the repository owner.
+
+Following D103, `electra.iblcore.org` becomes the primary site hostname. The
+existing CloudFront distribution `ET6VJW8JWAGVR` serves both
+`electra.iblcore.org` and the former D072 hostname `ephys-atlas.iblcore.org`
+under one ACM certificate covering both names. DNS remains in Cloudflare
+(DNS-only CNAMEs to the distribution).
+
+`tools/deployment/site-router.js`, attached only to the default behavior,
+answers former-host requests with a permanent redirect to the same path and
+query on the primary host; browsers keep the fragment, so shared view links
+continue to work. Data behaviors (`catalog.json`, `datasets/*`, `atlas/*`,
+`site/builds/*`) do not run the router, so immutable data URLs recorded in
+provenance and development bundles remain valid on both hosts without
+rewriting published artifacts. Analytics counts only the primary host. CI
+deployment checks and production verification target the primary host.

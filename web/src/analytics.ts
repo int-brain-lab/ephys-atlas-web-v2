@@ -8,7 +8,7 @@ export type AnalyticsEvent =
 
 const WEBSITE_ID = 'e0c4d44e-c85c-4f15-abbb-32091b6b8a7c';
 const SCRIPT_URL = 'https://cloud.umami.is/script.js';
-const SITE_HOST = 'ephys-atlas.iblcore.org';
+const SITE_HOST = 'electra.iblcore.org';
 const SITE_ORIGIN = `https://${SITE_HOST}`;
 const MAX_QUEUE = 7; // one pageview and at most six distinct events
 const LOAD_DEADLINE_MS = 10_000;
