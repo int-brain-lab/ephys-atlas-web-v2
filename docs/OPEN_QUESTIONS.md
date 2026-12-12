@@ -77,36 +77,6 @@ invent any of these production values during implementation.
 
 Blocks: deployment or user-visible enablement of unlisted sharing only.
 
-## Q16 — Real-feature palette and diverging-center selections
-
-Status: **RESOLVED** by D107 (2026-12-12): the W50 channel and volume
-selections record the owner choice below.
-
-D081 fixes the presentation machinery and fallback policy: Auto uses a
-representation's preferred palette, then Berlin when a finite
-release-owned `diverging_center` exists, otherwise Viridis. An explicit manual
-palette persists across features; a diverging palette without a declared
-center is displayed as an ordinary range ramp with an explicit non-scientific
-midpoint note. No center is inferred. Synthetic fixtures may implement and
-exercise this machinery.
-
-Resolution needed: audit and owner-review the exact preferred palette and,
-where diverging presentation is scientifically meaningful, the exact center
-for every affected channel, cluster, Brain-Wide Map, and volume feature
-representation. Record the complete hash-bound choices in versioned selection
-artifacts and build new immutable releases. Do not infer choices from feature
-names, sign distributions, v1 defaults, or an arithmetic range midpoint, and
-do not edit the D054 selection artifacts in place.
-
-Owner selection (D106, 2026-12-09): Berlin with `diverging_center: 0` for
-`polarity` and `slowness_s_per_m` in the channel and volume datasets; no other
-feature is centered. Recorded in the W50 selection artifacts (D107).
-
-Blocks: real release-owned palette defaults and diverging-center metadata only.
-It does not block the D081 Auto/fallback machinery or launch. Palette and
-color-mapping URL state, pseudo-log strength, and range-only Reset are
-client-side presentation behavior and do not resolve this question.
-
 ## Q17 — Multi-feature z-score normalization populations
 
 Status: **DECISION** for real-data multi-feature comparison; not a launch

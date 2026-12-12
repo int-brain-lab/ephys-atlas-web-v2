@@ -2615,4 +2615,4 @@ artifacts; the W42 and W46 ones are unchanged.
 
 The Python schema validator now requires a center for a preferred `berlin`
 palette, as it did for `coolwarm` and as the builder and the browser
-validator already did. This closes Q16.
+validator already did. This resolves Q16 (moved to `RESOLVED_QUESTIONS.md`).
