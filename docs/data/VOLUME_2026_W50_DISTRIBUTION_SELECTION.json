@@ -1,0 +1,750 @@
+{
+  "schema": "ibl-scalar-distribution-selection-v1",
+  "selection_id": "volumes-2026-w50-d107-diverging-v1",
+  "dataset_id": "ephys_atlas_volumes",
+  "representation": "volume",
+  "source_release_id": "2026_W50",
+  "scientific_owner_confirmation": true,
+  "confirmed_at": "2026-12-12",
+  "reviewer_role": "repository owner and scientific owner",
+  "confirmation_source": "Owner approval in session 2026-12-12 (Olivier Winter, repository and scientific owner): the 2026_W50 encoding volume, generated with the int-brain-lab/ea-encoder-channel 1.0.0 release (trained on the 2026_W50 features), carries the W46 display, with polarity and slowness_s_per_m shown with the Berlin palette centred on 0 (D107, closing Q16).",
+  "decision": "The W46 display for every feature; Berlin, diverging center 0, for polarity and slowness_s_per_m.",
+  "rationale": "The sign of polarity and slowness_s_per_m is meaningful, so 0 sits at the palette midpoint; every other display is unchanged from W46.",
+  "features": [
+    {
+      "id": "rms_lf",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd_delta",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd_theta",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd_alpha",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd_beta",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd_gamma",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd_lfp",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rms_lf_bpr",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd_delta_bpr",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd_theta_bpr",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd_alpha_bpr",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd_beta_bpr",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd_gamma_bpr",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd_lfp_bpr",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd_residual_delta",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd_residual_theta",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd_residual_alpha",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd_residual_beta",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd_residual_gamma",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "psd_residual_lfp",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aperiodic_offset",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aperiodic_exponent",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "decay_fit_error",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "decay_fit_r_squared",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "decay_n_peaks",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cor_ratio",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rms_ap",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alpha_mean",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alpha_std",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "spike_count",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "depolarisation_slope",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "polarity",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ],
+        "colormap": "berlin",
+        "diverging_center": 0.0
+      }
+    },
+    {
+      "id": "recovery_slope",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "repolarisation_slope",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "slowness_s_per_m",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ],
+        "colormap": "berlin",
+        "diverging_center": 0.0
+      }
+    },
+    {
+      "id": "slowness_s_per_m_std",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "spatial_spread_um",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "spatial_spread_um_std",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tip_val",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "spike_width_secs",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "predepolarisation_width_secs",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "spike_amplitude",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "peak_to_trough_ratio_log",
+      "display": {
+        "distribution_domains": [
+          {
+            "kind": "full"
+          }
+        ],
+        "preferred_distribution_domain": "full",
+        "preferred_scale": "linear",
+        "scales": [
+          {
+            "kind": "linear"
+          }
+        ]
+      }
+    }
+  ]
+}

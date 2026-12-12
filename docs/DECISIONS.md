@@ -114,6 +114,7 @@ only part of the body; the index states what remains effective.
 | D104 | electra.iblcore.org primary hostname | accepted | 2026-12-09 | electra.iblcore.org is the primary site; ephys-atlas.iblcore.org pages redirect permanently; data URLs remain valid on both hosts |
 | D105 | Land on the encoding volumes | accepted | 2026-12-09 | Ephys Atlas default dataset becomes `ephys_atlas_volumes` in the volume representation; site `default_view` names its representation explicitly; live catalog default changes at the next catalog promotion |
 | D106 | Symmetric Auto range about a declared diverging center | accepted | 2026-12-09 | data-derived Auto ranges widen to center ± max distance when a release declares `diverging_center`; manual and release-declared ranges stay verbatim; Q16 records `polarity` and `slowness_s_per_m` (Berlin, center 0) as the owner selection for the next channel and volume releases |
+| D107 | W50 channel, volume and edges release selections | accepted | 2026-12-12 | W50 channels, volumes and edges from the public bucket; the W42/W46 displays plus Berlin, center 0, for `polarity` and `slowness_s_per_m` in channels and volumes; edges range re-measured on W50; schema validator requires a center for Berlin as for coolwarm; closes Q16 |
 
 ## D001 — Separate v2
 
@@ -2588,3 +2589,30 @@ is centered. These choices take effect only through new versioned selection
 artifacts and new immutable releases, packaged with the next release; Q16
 remains open for that recording.
 
+## D107 — W50 channel, volume and edges release selections
+
+Date: 2026-12-12. Status: accepted by the repository owner.
+
+The next releases are built from the public `ea_active` `2026_W50` sources:
+the denoised channel features (channels follow the Alyx alignments; the
+units-only insertions are dropped), and the encoding volume and edges
+generated with `ea-encoder-channel` 1.0.0. They are recorded in new selection
+artifacts; the W42 and W46 ones are unchanged.
+
+- `CHANNELS_2026_W50_DISTRIBUTION_SELECTION.json` and
+  `VOLUME_2026_W50_DISTRIBUTION_SELECTION.json` carry the W42 and W46 displays,
+  with `colormap: "berlin"` and `diverging_center: 0` for `polarity` and
+  `slowness_s_per_m` (the D106 owner selection). Auto therefore shows them on a
+  symmetric range about 0. Polarity is almost always negative (in W50, under
+  4 % of channels and no volume voxel are positive), so it uses mostly the
+  negative half of the palette; the owner keeps it centered because its sign
+  is meaningful.
+- `VOLUME_2026_W50_EDGES_DISTRIBUTION_SELECTION.json` keeps the W46 recipe, with
+  the range re-measured as the 1st-99th percentile of in-brain values,
+  `[0.494, 4.211]` (the same computation reproduces W46's `[0.505, 4.215]`).
+- The volume and edges geometry selections keep the Allen 50 um grid and record
+  the W50 public-bucket source identities.
+
+The Python schema validator now requires a center for a preferred `berlin`
+palette, as it did for `coolwarm` and as the builder and the browser
+validator already did. This closes Q16.

@@ -194,7 +194,7 @@ def _display_semantics(document: dict[str, Any]) -> None:
         center = presentation.get("diverging_center")
         if center is not None and not math.isfinite(center):
             _fail(f"{representation} diverging center must be finite")
-        if presentation.get("colormap") == "coolwarm" and center is None:
+        if presentation.get("colormap") in {"coolwarm", "berlin"} and center is None:
             _fail(f"preferred diverging {representation} palette requires a center")
         for scale in scales:
             if scale["kind"] == "symlog" and not math.isfinite(scale["linear_threshold"]):
