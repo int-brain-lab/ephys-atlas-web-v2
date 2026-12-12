@@ -1,6 +1,6 @@
 # Local development bundle
 
-Status: active local-data runbook. Every v9 dataset resolves to an immutable
+Status: active local-data runbook. Every v10 dataset resolves to an immutable
 public HTTPS release; the projection pack and native mesh still require
 reviewed local bytes.
 
@@ -60,14 +60,22 @@ new bytes. Brain-Wide Map stays on its exact D038 preserved source and the
 volume stays on the D043 W26 source because neither has an approved mutable
 development policy.
 
-## Active v9 identity
+## Active v10 identity
+
+[`data/development-bundle-v10.json`](../../data/development-bundle-v10.json)
+pins the December 2026 deployment. It is v9 with the channels, volumes and
+edges replaced by the published W50 releases (D107), and it lands like
+production on `rms_ap` in the W50 volume (D105; see the
+[deployment record](../publishing/W50_DEPLOYMENT_20261212.md)). `just data`,
+`just dev`, `just dev-latest` and the full local-browser gate use it.
+
+## Historical v9 identity
 
 [`data/development-bundle-v9.json`](../../data/development-bundle-v9.json)
 is v8 plus the published Brain-Wide Map release
 `legacy-v1-1d908bea-ibl-review-20260908-v1`, restored to the catalog by D101
 (see the [deployment record](../publishing/BWM_RESTORATION_DEPLOYMENT_20261126.md)).
-The default view is unchanged. `just data`, `just dev`, `just dev-latest` and
-the full local-browser gate use it.
+The default view is unchanged from v8.
 
 ## Historical v8 identity
 

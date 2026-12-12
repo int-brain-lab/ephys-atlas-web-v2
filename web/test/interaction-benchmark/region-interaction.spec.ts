@@ -12,7 +12,8 @@ function summarize(values: number[]) {
 test('warm real-data slice hover and selection through the complete application', async ({ page, browser }) => {
   const trials = [];
   for (let trial = 0; trial < 3; trial++) {
-    await page.goto('/app/');
+    // The bundle lands on the volume (D105); hover and selection are measured on the regional channels view.
+    await page.goto('/app/?v=4&dataset=ephys_atlas_channels&repr=regional');
     await expect(page.locator('.region-pane')).toHaveAttribute('data-fixture', 'false');
     await expect(page.locator('[data-slice-asset="projection-pack-v1"]')).toHaveCount(3);
     await expect(page.locator('.distribution-chart__global')).toHaveCount(1);
@@ -78,7 +79,7 @@ test('warm real-data slice hover and selection through the complete application'
   const report = { environment: { browser: browser.version(), platform: os.platform(), arch: os.arch(),
     cpu: os.cpus()[0]?.model, viewport: page.viewportSize(), commit: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
     dirty: !!execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' }).trim(),
-    bundle: 'data/development-bundle-v9.json', maturity: 'local-real-data',
+    bundle: 'data/development-bundle-v10.json', maturity: 'local-real-data',
     metric: 'capture-to-bubble handler duration; two rAF callbacks are a frame proxy, not exact presentation latency' },
     summary: Object.fromEntries(['pointermove', 'pointerup'].map(type => {
       const samples = events.filter(event => event.type === type);
