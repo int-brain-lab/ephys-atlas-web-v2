@@ -441,6 +441,8 @@ The W42 channels and W46 volumes and edges (D100) followed on 2026-11-15; see
 the [W42/W46 deployment record](publishing/W42_W46_DEPLOYMENT_20261115.md).
 Brain-Wide Map (D101) returned to the catalog on 2026-11-26; see the
 [BWM restoration record](publishing/BWM_RESTORATION_DEPLOYMENT_20261126.md).
+The W50 channels, volumes and edges (D107) followed on 2026-12-12, with the
+volume landing (D105); see the [W50 deployment record](publishing/W50_DEPLOYMENT_20261212.md).
 Q2/Q9 still govern the later paper freeze. No further administrator intervention
 is needed for the approved deployment operations.
 

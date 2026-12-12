@@ -1,8 +1,8 @@
 {
   "catalog": {
     "path": "catalog.json",
-    "bytes": 9735,
-    "sha256": "846025d8a526a8683a3eba58a94c2e9c89a2ca3c3602134a0b511dae03b5f6a3"
+    "bytes": 11244,
+    "sha256": "ecc2b4c7765a9f2675fe0095d297dedbf9ff09fa4c571b2e8cb9381971863a5d"
   },
   "projection": {
     "path": "atlas/projections/ibl-atlas-projections-05b9f3f85db9/manifest.json",
