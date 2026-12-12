@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import hashlib
-import inspect
 import json
 import re
 import shutil
@@ -16,39 +15,6 @@ DEFAULTS = {
     "ephys_atlas_clusters": {},
 }
 _LABEL_RE = re.compile(r"^\d{4}_W\d{2}$")
-
-
-def _download_encoding_volume(
-    data_module,
-    aws_module,
-    root: Path,
-    release: str,
-    project: str,
-    resolution_um: int,
-    one,
-    s3,
-    bucket_name: str,
-):
-    """Use the current ibleatools API, with its official AWS helper for older pins."""
-    downloader = data_module.download_encoding_volume
-    if "res_um" in inspect.signature(downloader).parameters:
-        return downloader(
-            root,
-            label=release,
-            project=project,
-            res_um=resolution_um,
-            one=one,
-        )
-    key = (
-        f"aggregates/atlas/encoding_volumes/{project}/{release}/"
-        f"brainwide_ephys_atlas_{resolution_um}um.npz"
-    )
-    return aws_module.s3_download_file(
-        key,
-        root / f"brainwide_ephys_atlas_{resolution_um}um.npz",
-        s3=s3,
-        bucket_name=bucket_name,
-    )
 
 
 def _files(root: Path) -> list[dict]:
@@ -202,17 +168,15 @@ def pull(
         )
 
     try:
-        from one.api import ONE
-        from one.remote import aws
         import ephysatlas.data
     except ImportError as e:
         raise RuntimeError(
-            "pulling IBL scientific sources requires ONE + current ibleatools/ephysatlas; "
+            "pulling IBL scientific sources requires ibleatools/ephysatlas >= 1.0; "
             "install them in the scientific-data environment"
         ) from e
 
-    one = ONE(base_url="https://alyx.internationalbrainlab.org", mode="remote")
-    s3, bucket_name = aws.get_s3_from_alyx(alyx=one.alyx)
+    # ibleatools >= 1.0 reads the public IBL bucket anonymously: no Alyx account needed.
+    s3, bucket_name = ephysatlas.data.get_s3()
     project = project or DEFAULTS[dataset]["project"]
     requested_release = release
 
@@ -227,7 +191,7 @@ def pull(
             shutil.rmtree(staging)
         staging.mkdir(parents=True)
         ephysatlas.data.download_project_data(
-            staging, project=project, one=one, large_files=False
+            staging, project=project, large_files=False
         )
         files = _files(staging)
         release = _content_release_id(files)
@@ -241,24 +205,16 @@ def pull(
             if dataset == "ephys_atlas_volumes":
                 release = _latest_encoding_volume_label(s3, bucket_name, project)
             else:
-                release = ephysatlas.data.get_latest_label(one=one, project=project)
+                release = ephysatlas.data.get_latest_label(project=project)
         root = dest / dataset / str(release)
         root.mkdir(parents=True, exist_ok=True)
         if dataset == "ephys_atlas_channels":
             ephysatlas.data.download_tables(
-                root, label=release, project=project, one=one, verify=True
+                root, label=release, project=project, verify=True
             )
         else:
-            _download_encoding_volume(
-                ephysatlas.data,
-                aws,
-                root,
-                str(release),
-                project,
-                resolution_um,
-                one,
-                s3,
-                bucket_name,
+            ephysatlas.data.download_encoding_volume(
+                root, label=str(release), project=project, res_um=resolution_um
             )
         files = _files(root)
         if dataset == "ephys_atlas_volumes":
