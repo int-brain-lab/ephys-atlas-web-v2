@@ -42,7 +42,7 @@ def config_with_default():
     value["default_view"] = {
         "project_id": "ephys-atlas",
         "dataset_id": "ephys_atlas_volumes",
-        "release_id": "2026_W46-ibl-review-20261113-v1",
+        "release_id": "2026_W50-ibl-review-20261212-v1",
         "feature_id": "rms_ap",
         "representation": "volume",
         "parcellation_id": "allen",
@@ -86,7 +86,7 @@ def test_site_default_view_is_pinned_to_the_tracked_curator_default(monkeypatch)
     monkeypatch.setenv("VITE_DEFAULT_FEATURE_ID", "inherited-preview-feature")
     env = site_build.build_environment_for_site(config_with_default(), "c"*32)
     assert env["VITE_DEFAULT_DATASET_ID"] == "ephys_atlas_volumes"
-    assert env["VITE_DEFAULT_RELEASE_ID"] == "2026_W46-ibl-review-20261113-v1"
+    assert env["VITE_DEFAULT_RELEASE_ID"] == "2026_W50-ibl-review-20261212-v1"
     assert env["VITE_DEFAULT_FEATURE_ID"] == "rms_ap"
     assert env["VITE_DEFAULT_REPRESENTATION"] == "volume"
     assert env["VITE_DEFAULT_PARCELLATION_ID"] == "allen"

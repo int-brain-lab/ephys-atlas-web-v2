@@ -59,13 +59,17 @@ def test_new_default_release_preserves_historical_discovery():
     assert not any(result["removed"].values())
 
 
-def test_bwm_restoration_preserves_the_entire_w42_w46_production_inventory():
+def test_w50_promotion_only_adds_to_the_live_production_catalog():
     root = Path(__file__).resolve().parents[2]
-    # The live W42/W46 catalog is the baseline; restoring BWM (D101) only adds it.
-    previous = json.loads((root / "data/deployment/dependencies/058aab718896e16573251071178647eb937cdf59317fadad96bff85265e08419.json").read_bytes())
+    # The live catalog (W42/W46 plus the restored Brain-Wide Map) is the baseline; D107 only adds W50.
+    previous = json.loads((root / "data/deployment/dependencies/846025d8a526a8683a3eba58a94c2e9c89a2ca3c3602134a0b511dae03b5f6a3.json").read_bytes())
     candidate = json.loads((root / "data/deployment/initial-curator.json").read_bytes())
     result = validate_catalog_transition(previous, candidate)
-    assert result["added"]["datasets"] == ["brainwide_map"]
-    assert result["added"]["projects"] == ["brainwide-map"]
-    assert result["added"]["releases"] == ["brainwide_map/legacy-v1-1d908bea-ibl-review-20260908-v1"]
+    assert result["added"]["releases"] == [
+        "ephys_atlas_channels/2026_W50-ibl-review-20261212-v1",
+        "ephys_atlas_edges/2026_W50-edges-ibl-review-20261212-v1",
+        "ephys_atlas_volumes/2026_W50-ibl-review-20261212-v1",
+    ]
+    assert result["added"]["editions"] == ["ephys-atlas/ibl-review-20261212-v6"]
+    assert not result["added"]["projects"] and not result["added"]["datasets"]
     assert not any(result["removed"].values())
