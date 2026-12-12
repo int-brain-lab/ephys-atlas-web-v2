@@ -74,7 +74,13 @@ try {
   await page.goto(origin + '/');
   await check(page.locator('[data-landing]')).toBeVisible();
   await check(page.locator('.atlas-app')).toHaveCount(0);
+  // The app lands on the catalog's default dataset (D105: possibly a volume); check that, then run the
+  // region navigation and quantile checks on an explicit regional view, which colours region fills.
+  const defaultProject = expectedCatalog.projects.find(p => p.project_id === expectedCatalog.default_project);
   await page.goto(origin + '/app/?v=4&cursor=-5399,4000,-668');
+  await readySlices();
+  await check.poll(() => new URL(page.url()).searchParams.get('dataset')).toBe(defaultProject.default_dataset);
+  await page.goto(origin + '/app/?v=4&cursor=-5399,4000,-668&dataset=ephys_atlas_channels&repr=regional');
   await readySlices();
   await check(page.getByRole('button', { name: 'Auto-slice', exact: true })).toHaveAttribute('aria-pressed', 'true');
   for (const [name, id] of [['FRP', '-68'], ['HATA', '-589508447']]) {

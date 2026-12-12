@@ -64,12 +64,16 @@ test('remote catalog proxy coexists with a configured local release context', as
 });
 
 test('the current local bundle exposes the production datasets, defaults and project groups', async () => {
-  const bundle = JSON.parse(await readFile('../data/development-bundle-v9.json', 'utf8'));
+  const bundle = JSON.parse(await readFile('../data/development-bundle-v10.json', 'utf8'));
   const site = JSON.parse(await readFile('../data/deployment/initial-site.json', 'utf8'));
   const published = JSON.parse(await readFile(
     `../data/deployment/dependencies/${site.catalog.sha256}.json`, 'utf8',
   ));
-  const artifacts = bundle.artifacts.filter((artifact) => artifact.kind === 'release');
+  // Like tools/development_bundle.py, serve the default-view release first: it sets the project default dataset.
+  const isDefault = (artifact) => artifact.identity.dataset_id === bundle.default_view.dataset_id
+    && artifact.identity.release_id === bundle.default_view.release_id;
+  const releases = bundle.artifacts.filter((artifact) => artifact.kind === 'release');
+  const artifacts = [...releases.filter(isDefault), ...releases.filter((artifact) => !isDefault(artifact))];
   const temporary = await mkdtemp(path.join(tmpdir(), 'atlas-catalog-parity-'));
   try {
     const roots = [];

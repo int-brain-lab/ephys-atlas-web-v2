@@ -757,7 +757,7 @@ def test_active_native_bundle_preserves_core_releases_and_pins_approved_mesh():
     assert current['artifacts'][6]['identity']['dataset_id'] == 'agea'
     assert current['artifacts'][6]['maturity'] == 'validated-real-local'
     assert current['unavailable'] == []
-    assert 'development-bundle-v9.json' in (ROOT / 'Justfile').read_text()
+    assert 'development-bundle-v10.json' in (ROOT / 'Justfile').read_text()
     rollback = load_development_bundle(ROOT / 'data/development-bundle-v5-d042-rollback.json')
     assert rollback['default_view'] == current['default_view']
     assert rollback['artifacts'][:5] == current['artifacts'][:5]
@@ -797,18 +797,20 @@ def test_regional_bundle_pins_published_successors_without_changing_historical_b
             'state': 'resolved',
             'base_url': f"https://ephys-atlas.iblcore.org/datasets/{artifact['identity']['dataset_id']}/releases/{release_id}/",
         }
-    assert 'development-bundle-v9.json' in (ROOT / 'tools/local_preview.py').read_text()
+    assert 'development-bundle-v10.json' in (ROOT / 'tools/local_preview.py').read_text()
 
 
-@pytest.mark.parametrize('name, default_release, with_bwm', [
-    ('development-bundle-v7.json', '2026_W39-ibl-review-20261007-v1', False),
-    ('development-bundle-v8.json', '2026_W42-ibl-review-20261113-v1', False),
-    ('development-bundle-v9.json', '2026_W42-ibl-review-20261113-v1', True),
+@pytest.mark.parametrize('name, default_dataset, default_release, with_bwm', [
+    ('development-bundle-v7.json', 'ephys_atlas_channels', '2026_W39-ibl-review-20261007-v1', False),
+    ('development-bundle-v8.json', 'ephys_atlas_channels', '2026_W42-ibl-review-20261113-v1', False),
+    ('development-bundle-v9.json', 'ephys_atlas_channels', '2026_W42-ibl-review-20261113-v1', True),
+    # D105/D107: v10 lands on the W50 volume.
+    ('development-bundle-v10.json', 'ephys_atlas_volumes', '2026_W50-ibl-review-20261212-v1', True),
 ])
-def test_deployed_bundle_pins_every_published_release_by_served_manifest(name, default_release, with_bwm):
+def test_deployed_bundle_pins_every_published_release_by_served_manifest(name, default_dataset, default_release, with_bwm):
     current = load_development_bundle(ROOT.joinpath('data', name))
     assert current['default_view'] == {
-        'dataset_id': 'ephys_atlas_channels',
+        'dataset_id': default_dataset,
         'release_id': default_release,
         'feature_id': 'rms_ap',
         'parcellation_id': 'allen',

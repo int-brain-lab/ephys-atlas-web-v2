@@ -118,7 +118,8 @@ local/CI-buildable only rather than a published site.
 
 ## Current execution boundary
 
-The 2026-11-26 Brain-Wide Map restoration ([record](publishing/BWM_RESTORATION_DEPLOYMENT_20261126.md))
+The 2026-12-12 W50 deployment ([record](publishing/W50_DEPLOYMENT_20261212.md)),
+the 2026-11-26 Brain-Wide Map restoration ([record](publishing/BWM_RESTORATION_DEPLOYMENT_20261126.md))
 on top of the 2026-11-15 W42/W46 deployment ([record](publishing/W42_W46_DEPLOYMENT_20261115.md))
 and the 2026-10-07 W39 deployment ([record](publishing/W39_DEPLOYMENT_20261007.md))
 is the latest production state: the Ephys Atlas, Brain-Wide Map, Genomics and

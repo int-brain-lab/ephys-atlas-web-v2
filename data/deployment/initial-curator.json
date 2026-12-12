@@ -12,7 +12,7 @@
         "ephys_atlas_edges"
       ],
       "default_dataset": "ephys_atlas_volumes",
-      "default_edition": "ibl-review-20261113-v5",
+      "default_edition": "ibl-review-20261212-v6",
       "editions": [
         {
           "edition_id": "ibl-review-20260908-v1",
@@ -107,6 +107,28 @@
               "release_id": "2026_W46-edges-ibl-review-20261113-v1"
             }
           ]
+        },
+        {
+          "edition_id": "ibl-review-20261212-v6",
+          "label": "December 2026 (W50 channels and volumes)",
+          "dataset_releases": [
+            {
+              "dataset_id": "ephys_atlas_channels",
+              "release_id": "2026_W50-ibl-review-20261212-v1"
+            },
+            {
+              "dataset_id": "ephys_atlas_clusters",
+              "release_id": "sha256-9b5e55215b306f26-ibl-review-20260908-v1"
+            },
+            {
+              "dataset_id": "ephys_atlas_volumes",
+              "release_id": "2026_W50-ibl-review-20261212-v1"
+            },
+            {
+              "dataset_id": "ephys_atlas_edges",
+              "release_id": "2026_W50-edges-ibl-review-20261212-v1"
+            }
+          ]
         }
       ]
     },
@@ -183,7 +205,7 @@
     {
       "dataset_id": "ephys_atlas_channels",
       "title": "Channels",
-      "default_release": "2026_W42-ibl-review-20261113-v1",
+      "default_release": "2026_W50-ibl-review-20261212-v1",
       "releases": [
         {
           "release_id": "2026_W32-ibl-review-20260908-v1",
@@ -196,6 +218,10 @@
         {
           "release_id": "2026_W42-ibl-review-20261113-v1",
           "label": "2026 W42"
+        },
+        {
+          "release_id": "2026_W50-ibl-review-20261212-v1",
+          "label": "2026 W50"
         }
       ]
     },
@@ -213,7 +239,7 @@
     {
       "dataset_id": "ephys_atlas_volumes",
       "title": "Volumes",
-      "default_release": "2026_W46-ibl-review-20261113-v1",
+      "default_release": "2026_W50-ibl-review-20261212-v1",
       "releases": [
         {
           "release_id": "2026_W26-ibl-review-20260908-v1",
@@ -230,6 +256,10 @@
         {
           "release_id": "2026_W46-ibl-review-20261113-v1",
           "label": "2026 W46"
+        },
+        {
+          "release_id": "2026_W50-ibl-review-20261212-v1",
+          "label": "2026 W50"
         }
       ]
     },
@@ -263,7 +293,7 @@
     {
       "dataset_id": "ephys_atlas_edges",
       "title": "Edges",
-      "default_release": "2026_W46-edges-ibl-review-20261113-v1",
+      "default_release": "2026_W50-edges-ibl-review-20261212-v1",
       "releases": [
         {
           "release_id": "2026_W39-edges-ibl-review-20261007-v1",
@@ -272,6 +302,10 @@
         {
           "release_id": "2026_W46-edges-ibl-review-20261113-v1",
           "label": "2026 W46"
+        },
+        {
+          "release_id": "2026_W50-edges-ibl-review-20261212-v1",
+          "label": "2026 W50"
         }
       ]
     },
